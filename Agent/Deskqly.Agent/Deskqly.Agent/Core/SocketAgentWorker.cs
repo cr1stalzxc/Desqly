@@ -23,9 +23,9 @@ public class SocketAgentWorker(ILogger<SocketAgentWorker> logger) : BackgroundSe
             try
             {
                 var data = response.GetValue<PromptDto>(0);
-                logger.LogInformation("Получен текст с сервера: {text}", data.Text);
+                logger.LogInformation("received data: {text}", data.Text);
 
-                string result = $"ПК получил команду: {data.Text}";
+                string result = $"PC received data: {data.Text}";
                 
                 await response.SendAckDataAsync([new
                 {
