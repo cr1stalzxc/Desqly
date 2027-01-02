@@ -50,14 +50,14 @@ io.on('connection', (socket) => {
         return;
     }
 
-    socket.on('command', (payload) => {
+    socket.on('ai:command', (payload) => {
         if (socket.id !== controllerSocket?.id) return;
         if (!agentSocket || !agentSocket.connected) {
             socket.emit('error_msg', { message: 'PC is offline' });
             return;
         }
-        console.log('[COMMAND] Телефон -> ПК:', payload);
-        agentSocket.emit('command', payload);
+        console.log('[COMMAND] Телефон -> ПК:', JSON.stringify(payload, null, 2));
+        agentSocket.emit('ai:command', payload);
     });
 
     socket.on('agent_response', (data) => {
@@ -68,6 +68,12 @@ io.on('connection', (socket) => {
             controllerSocket.emit('agent_response', data);
         }
     });
+
+    socket.on('ai:done', (data) => {
+        if (socket.id !== agentSocket?.id) return;
+
+        console.log('[RESPONSE] ПК -> Телефон: ', data)
+    })
 
     socket.on('disconnect', () => {
         if (socket.id === agentSocket?.id) {
